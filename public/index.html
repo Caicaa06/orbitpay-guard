@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>OrbitPay Guard — receipts</title>
+<style>body{font-family:system-ui;margin:2rem;background:#0b1020;color:#e8ecf8}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #2a3358;padding:.5rem;text-align:left}
+a{color:#7dd3fc}.blocked{color:#fca5a5}.paid{color:#86efac}</style></head>
+<body>
+<h1>🛰️ OrbitPay Guard</h1>
+<p>AI-agent payments on Stellar testnet with hard spending caps. Every decision is logged.</p>
+<table><thead><tr><th>Time</th><th>Resource</th><th>Price</th><th>Decision</th><th>Proof / reason</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<script>
+fetch("/receipts").then(r=>r.json()).then(rows=>{
+  document.getElementById("rows").innerHTML = rows.map(r=>`<tr>
+    <td>${r.at}</td><td>${r.resource}</td><td>${r.price} USDC</td>
+    <td class="${r.decision}">${r.decision}</td>
+    <td>${r.txHash?`<a href="${r.explorer}">${r.txHash.slice(0,12)}…</a>`:(r.reasons||[]).join("; ")}</td>
+  </tr>`).join("") || "<tr><td colspan=5>No receipts yet — run npm run demo</td></tr>";
+});
+</script>
+</body></html>
