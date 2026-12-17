@@ -1,0 +1,15 @@
+{
+  "name": "orbitpay-guard",
+  "version": "0.1.0",
+  "description": "Spending-capped x402-style paid API demo for AI agents on Stellar testnet",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "demo": "node src/demo.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}
